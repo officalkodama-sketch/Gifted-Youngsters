@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gifted youngsters | The sound of a beautiful tragedy</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'gothic': ['"Impact"', 'Arial Black', 'sans-serif'],
+                        'body': ['Verdana', 'sans-serif'],
+                        'script': ['"Comic Sans MS"', 'Chalkboard', 'cursive'],
+                        'ornate': ['"Times New Roman"', 'serif'],
+                        'persona': ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        'vaporwave': ['"Courier New"', 'monospace'],
+                        'angelic': ['"Brush Script MT"', 'cursive', 'sans-serif'],
+                        'newspaper': ['"Times New Roman"', 'serif']
+                    },
+                    colors: {
+                        'main-red': '#B22222', /* Firebrick */
+                        'accent-white': '#FFFFFF',
+                        'accent-gray': '#AAAAAA',
+                        'bg-black': '#000000',
+                        'deep-purple': '#4B0082', /* Indigo */
+                        'vapor-green': '#00FF00',
+                        'vapor-purple': '#8A2BE2', /* Blueviolet */
+                        'p5-red': '#B22222',
+                        'angel-light': '#F0F8FF', /* AliceBlue */
+                        'angel-dark': '#4D4D4D',  /* Dark Gray */
+                        'newspaper-bg': '#FFFAF0',
+                        'newspaper-text': '#000000'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS for the scene core / visual kei aesthetic -->
+    <style>
+        body {
+            background-color: #000000;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"%3E%3Cpath d="M0 0h20v20H0zM20 20h20v20H20z" fill="%23111" /%3E%3Cpath d="M10 0h1v10h-1zm10 10h1v10h-1zm0-10h1v10h-1zM0 10h1v10h-1z" fill="%23b22222" /%3E%3C/svg%3E');
+            background-repeat: repeat;
+            font-family: 'body';
+            color: #ffffff;
+            line-height: 1.5;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><text x="0" y="15" font-size="16" fill="red" font-family="Verdana" text-shadow="1px 1px 0 #000">🥀</text></svg>'), auto;
+        }
+        .main-container {
+            border: 4px solid #b22222;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 16px;
+            box-shadow: 0 0 20px #b22222, 0 0 10px #ffffff;
+            position: relative;
+        }
+        .header-title {
+            font-family: 'gothic';
+            font-size: 3.5rem;
+            color: #b22222;
+            text-shadow: 6px 6px 0 #000000, 8px 8px 0 #4B0082;
+            transform: rotate(-3deg);
+            position: relative;
+            z-index: 10;
+        }
+        .subheader-text {
+            font-family: 'ornate';
+            font-size: 1.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #b22222;
+            margin-top: -10px;
+            transform: rotate(2deg);
+        }
+        .section-box {
+            border: 3px dashed #b22222;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            position: relative;
+        }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            background-color: #b22222;
+            color: #000000;
+            padding: 4px;
+            text-align: center;
+            border-bottom: 2px solid #ffffff;
+            animation: marquee 12s linear infinite;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .emo-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #000000;
+            padding: 8px 16px;
+            border: 2px solid #b22222;
+            border-radius: 9999px; /* Pill shape */
+            text-transform: uppercase;
+            font-weight: bold;
+            font-family: 'gothic';
+            text-decoration: none;
+            box-shadow: 4px 4px 0 #4B0082;
+            transition: all 0.2s ease-in-out;
+            transform: rotate(-2deg);
+        }
+        .emo-button:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 6px 6px 0 #4B0082;
+        }
+        .nav-button {
+            display: inline-block;
+            background-color: transparent;
+            color: #fff;
+            padding: 8px 16px;
+            border-bottom: 2px solid transparent;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-family: 'gothic';
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-button:hover {
+            border-bottom: 2px solid #fff;
+            color: #b22222;
+        }
+        .blinking-text {
+            animation: blinker 1s step-start infinite;
+            color: #ff0000;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+        .divider {
+            height: 12px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M0 6 L20 0 L40 6 L60 0 L80 6 L100 0' stroke='%23ffffff' stroke-width='2' fill='none'/%3E%3Cpath d='M0 12 L20 6 L40 12 L60 6 L80 12 L100 6' stroke='%23b22222' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-size: contain;
+            margin: 1.5rem 0;
+            transform: rotate(1deg);
+        }
+        .artist-container {
+            border: 2px solid #b22222;
+            background-color: rgba(255, 0, 0, 0.1);
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* CYCLODAMA Page Styles (Persona 5 UI / Malice Mizer) */
+        #cyclodama-page {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'persona';
+        }
+        #cyclodama-page .page-header {
+            background-color: #B22222;
+            color: #000000;
+            padding: 1rem;
+            text-align: center;
+            font-family: 'gothic';
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+            transform: rotate(1deg);
+            margin-bottom: 2rem;
+        }
+        #cyclodama-page .persona-box {
+            border: 3px solid #B22222;
+            background-color: rgba(178, 34, 34, 0.2);
+            padding: 1.5rem;
+            box-shadow: 0 0 15px #B22222;
+        }
+        #cyclodama-page .persona-button {
+            display: inline-block;
+            background-color: #B22222;
+            color: #ffffff;
+            font-family: 'persona';
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        #cyclodama-page .persona-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #B22222;
+        }
+
+        /* Tdubb Page Styles (Vaporwave / Danny Phantom) */
+        #tdubb-page {
+            color: #00FF00;
+            background: linear-gradient(135deg, #8A2BE2 0%, #4B0082 100%);
+            font-family: 'vaporwave';
+        }
+        #tdubb-page .page-header {
+            background-color: #00FF00;
+            color: #8A2BE2;
+            padding: 1rem;
+            text-align: center;
+            font-family: 'gothic';
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 3px solid #8A2BE2;
+            box-shadow: 0 0 10px #00FF00;
+            margin-bottom: 2rem;
+        }
+        #tdubb-page .vapor-box {
+            border: 3px dashed #00FF00;
+            background-color: rgba(138, 43, 226, 0.2);
+            padding: 1.5rem;
+            box-shadow: 0 0 10px #00FF00;
+        }
+        #tdubb-page .vapor-button {
+            display: inline-block;
+            background-color: #00FF00;
+            color: #8A2BE2;
+            font-family: 'gothic';
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #8A2BE2;
+            transition: all 0.2s;
+        }
+        #tdubb-page .vapor-button:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 0 15px #00FF00;
+        }
+
+        /* Forum Page Styles */
+        #forum-page {
+            background-color: #111;
+            color: #fff;
+        }
+        #forum-page .forum-header {
+            font-family: 'gothic';
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #b22222;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        #forum-page .forum-post {
+            border: 2px solid #4B0082;
+            background-color: rgba(75, 0, 130, 0.2);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+        #forum-page .post-author {
+            font-weight: bold;
+            color: #b22222;
+            margin-bottom: 0.5rem;
+            font-family: 'gothic';
+        }
+        
+        /* Vote Page Styles */
+        #vote-page {
+            background: #4D4D4D; /* A base for grim reality */
+            color: #F0F8FF; /* Ethereal angel color */
+            font-family: 'angelic';
+            text-align: center;
+        }
+        #vote-page .angel-header {
+            font-family: 'gothic';
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-shadow: 2px 2px 5px #F0F8FF;
+            margin-bottom: 2rem;
+            color: #F0F8FF;
+        }
+        #vote-page .vote-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid #F0F8FF;
+            padding: 2rem;
+            box-shadow: 0 0 20px #F0F8FF, inset 0 0 10px #F0F8FF;
+            border-radius: 10px;
+        }
+        #vote-page .vote-question {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'gothic';
+            text-shadow: 1px 1px 1px #000;
+        }
+        #vote-page .vote-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-family: 'gothic';
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transform: rotate(-1deg);
+        }
+        #vote-page .vote-button:hover:not(:disabled) {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+        #vote-page #light-btn {
+            background-color: #F0F8FF;
+            color: #4D4D4D;
+            border: 2px solid #4D4D4D;
+        }
+        #vote-page #dark-btn {
+            background-color: #4D4D4D;
+            color: #F0F8FF;
+            border: 2px solid #F0F8FF;
+        }
+        #vote-page .vote-results {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 1px #000;
+        }
+        
+        /* News Page Styles */
+        #news-page {
+            background: #FFFAF0; /* Newspaper background */
+            color: #000000;
+            font-family: 'newspaper';
+            text-align: left;
+        }
+        #news-page .news-header {
+            font-family: 'gothic';
+            font-size: 3rem;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 0 #888;
+            text-align: center;
+            border-bottom: 3px solid #000;
+            padding-bottom: 0.5rem;
+        }
+        #news-page .news-meta {
+            font-family: 'gothic';
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        #news-page .news-article {
+            column-count: 2;
+            column-gap: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        #news-page .news-button {
+            display: inline-block;
+            background-color: #000;
+            color: #FFFAF0;
+            padding: 8px 16px;
+            border: 2px solid #b22222;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-family: 'gothic';
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
+            margin-top: 1rem;
+        }
+        #news-page .news-button:hover {
+            background-color: #b22222;
+            color: #fff;
+        }
+    </style>
+    <!-- Tone.js for retro audio vibes -->
+    <script src="https://unpkg.com/tone@14.7.58/build/Tone.js"></script>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-3xl mx-auto main-container">
+        <!-- Header with animated text -->
+        <header class="text-center mb-6 relative">
+            <h1 class="header-title">Gifted youngsters</h1>
+            <p class="subheader-text">official site<span class="blinking-text">_</span></p>
+        </header>
+
+        <!-- Navigation Buttons -->
+        <nav class="flex justify-center gap-4 mb-6 p-2 bg-black border-y-2 border-main-red">
+            <button class="nav-button" onclick="showPage('main-page')">Home</button>
+            <button class="nav-button" onclick="showPage('cyclodama-page')">CYCLODAMA</button>
+            <button class="nav-button" onclick="showPage('tdubb-page')">TDU BB</button>
+            <button class="nav-button" onclick="showPage('forum-page')">FORUM</button>
+            <button class="nav-button" onclick="showPage('vote-page')">VOTE</button>
+            <button class="nav-button" onclick="showPage('news-page')">NEWS</button>
+        </nav>
+
+        <!-- Marquee -->
+        <div class="marquee font-bold">
+            <span class="text-xl">💔</span> MUTANT REGISTRATION IN PROGRESS: CYCLODAMA & Tdubb ARE ACTIVE <span class="text-xl">💔</span>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <!-- Main Content -->
+        <main id="main-page" class="space-y-8">
+            <!-- Mutant Info Section -->
+            <section id="mutant-info" class="section-box">
+                <h2 class="text-2xl font-gothic text-accent-white mb-4 text-center">☠️ MUTANT MANIFESTO ☠️</h2>
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <p class="font-body text-center">
+                        This is the digital home of **Gifted youngsters**, where music is a scream and a promise. We are the new evolution, the voices of a generation ready to break free from the past. Our sound is a testament to the pain and power that lies within every gifted soul. Welcome to our world.
+                    </p>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#music-player" class="emo-button">HEAR OUR POWERS</a>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Artist Intro Section -->
+            <section id="artist-intros" class="section-box">
+                <h2 class="text-2xl font-gothic text-accent-white mb-4 text-center">☠️ WHO ARE WE? ☠️</h2>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="w-full md:w-1/2 text-center">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/eb/d7/b4ebd726-cbe2-b9cf-4d72-9c691c765aa1/artwork.jpg/1200x630bb.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x300/b22222/000000?text=CYCLODAMA+Mutant+Photo';" alt="CYCLODAMA's profile picture" class="mx-auto block border-2 border-accent-white mb-4">
+                        <p class="font-body text-center text-accent-white">
+                            A sonic manipulator, creating beautiful, tragic party anthems.
+                        </p>
+                        <button class="emo-button mt-4" onclick="showPage('cyclodama-page')">Learn More</button>
+                    </div>
+                    <div class="w-full md:w-1/2 text-center">
+                        <img src="https://i.iheart.com/v3/catalog/album/159821877?ops=fit(480%2C480)" onerror="this.onerror=null;this.src='https://placehold.co/300x300/b22222/000000?text=Tdubb+Mutant+Photo';" alt="Tdubb's profile picture" class="mx-auto block border-2 border-accent-white mb-4">
+                        <p class="font-body text-center text-accent-white">
+                            The rockstar rapper from Flint, a true psionic poet.
+                        </p>
+                        <button class="emo-button mt-4" onclick="showPage('tdubb-page')">Learn More</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Music Player & Cool Links -->
+            <section id="music-player" class="section-box flex flex-col md:flex-row gap-4">
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-xl font-gothic text-main-red mb-2">Power Source</h3>
+                    <div class="bg-black p-4 border-2 border-main-red text-center">
+                        <button id="play-music-btn" class="emo-button w-full">Activate Sonic Powers</button>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-xl font-gothic text-main-red mb-2">Mutant Links</h3>
+                    <ul class="list-disc list-inside text-accent-white">
+                        <li><a href="https://www.instagram.com/gifted.youngsters_?igsh=enlvY2F3OWt3cjhm&utm_source=qr" class="underline text-main-red" target="_blank">Follow on Instagram</a></li>
+                        <li><a href="https://discord.gg/EtvqxJae" class="underline text-main-red" target="_blank">Join Our Discord</a></li>
+                        <li><a href="#" class="underline text-main-red">Join the Mutant Faction</a></li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        
+        <!-- CYCLODAMA's Page (hidden by default) -->
+        <section id="cyclodama-page" class="hidden min-h-screen p-4">
+            <header class="page-header">CYCLODAMA'S MANIFESTO</header>
+            <div class="persona-box">
+                <div class="flex flex-col md:flex-row gap-8 items-center mb-8">
+                    <div class="w-full md:w-1/2">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/eb/d7/b4ebd726-cbe2-b9cf-4d72-9c691c765aa1/artwork.jpg/1200x630bb.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x400/B22222/000000?text=CYCLODAMA+Portrait';" alt="CYCLODAMA's profile picture" class="w-full rounded-md border-4 border-main-red transform -rotate-2">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-3xl font-gothic text-main-red mb-4">CYCLODAMA: The Party Architect</h3>
+                        <p class="text-lg mb-4">
+                            New to the scene but already an undeniable force, CYCLODAMA is a charismatic leader with a love for music that spans generations. He's an intellectual rebel who finds inspiration in the melodic soul of **Elton John**, the powerful voice of **Selena**, and the timeless poetry of **Billy Joel**.
+                        </p>
+                        <p class="text-lg">
+                            His sound is a fusion of classic rock and pop with a new, edgy rap style. He crafts not just songs, but entire events, where raw aggression and sensitive emotion collide in a beautiful, chaotic spectacle. He's here to remind everyone that even in the darkest moments, there's always a reason to party.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button class="persona-button" onclick="showPage('main-page')">Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tdubb's Page (hidden by default) -->
+        <section id="tdubb-page" class="hidden min-h-screen p-4">
+            <header class="page-header">TDU BB'S SANCTUM</header>
+            <div class="vapor-box">
+                <div class="flex flex-col md:flex-row gap-8 items-center mb-8">
+                    <div class="w-full md:w-1/2">
+                        <img src="https://i.iheart.com/v3/catalog/album/159821877?ops=fit(480%2C480)" onerror="this.onerror=null;this.src='https://placehold.co/400x400/00FF00/8A2BE2?text=Tdubb+Portrait';" alt="Tdubb's profile picture" class="w-full rounded-md border-4 border-vapor-green transform rotate-2">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-3xl font-gothic text-vapor-green mb-4">TDU BB: The Rock's Ghost</h3>
+                        <p class="text-lg mb-4">
+                            Making waves since he was just 16, Tdubb is the veteran rockstar of the group. His lyrical dexterity is his superpower, allowing him to weave complex stories and raw emotion into every bar. He's not just a rapper; he's a charismatic frontman who commands a crowd with the swagger of a legend.
+                        </p>
+                        <p class="text-lg">
+                            Hailing from the streets of Flint, he embodies the spirit of a true rockstar—effortlessly cool, always in control, and a total ladies' man. His music is the soundtrack for late-night drives, reckless abandon, and a rebellious spirit that never dies.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button class="vapor-button" onclick="showPage('main-page')">Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forum Page (hidden by default) -->
+        <section id="forum-page" class="hidden min-h-screen p-4">
+            <header class="forum-header">THE FORUM WALL</header>
+            <div class="space-y-4">
+                <div class="p-4 border-2 border-main-red bg-bg-black rounded-md">
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Your Mutant Name" class="w-full bg-bg-black text-accent-white p-2 border-2 border-main-red">
+                        <textarea placeholder="Your message of rebellion..." rows="5" class="w-full bg-bg-black text-accent-white p-2 border-2 border-main-red"></textarea>
+                        <button type="submit" class="emo-button w-full">POST</button>
+                    </form>
+                </div>
+                <!-- This is where the generated posts will go -->
+                <div id="forum-posts-container"></div>
+            </div>
+            <div class="text-center mt-4">
+                <button class="emo-button" onclick="showPage('main-page')">Back</button>
+            </div>
+        </section>
+
+        <!-- Vote Page (hidden by default) -->
+        <section id="vote-page" class="hidden min-h-screen p-4">
+            <header class="angel-header">CHOOSE YOUR FATE</header>
+            <div class="vote-box max-w-xl mx-auto">
+                <p class="vote-question">Light or Dark?</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <button id="light-btn" class="vote-button">Light 👼</button>
+                    <button id="dark-btn" class="vote-button">Dark 💀</button>
+                </div>
+                <div class="vote-results mt-4">
+                    <p id="light-result">Light: 78%</p>
+                    <p id="dark-result">Dark: 22%</p>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button class="emo-button" onclick="showPage('main-page')">Back</button>
+            </div>
+        </section>
+
+        <!-- Monthly News Page (hidden by default) -->
+        <section id="news-page" class="hidden min-h-screen p-4">
+            <div class="p-8 border-4 border-black shadow-lg" style="background: #FFFAF0;">
+                <header class="news-header">
+                    THE MONTHLY REPORT
+                </header>
+                <p class="news-meta">
+                    [A Mutinous Publication for Gifted youngsters] - JULY 2025
+                </p>
+                <div class="news-article">
+                    <p class="drop-cap" style="float:left; font-size:4rem; line-height:0.8; font-family:'gothic'; color:#b22222; margin-right:5px;">S</p>
+                    <p>
+                        Summertime has brought a new wave of energy to the Gifted youngsters collective. With CYCLODAMA’s new EP on the horizon, the air is thick with anticipation. Rumors from the underground suggest a sound that is both tragically beautiful and relentlessly aggressive, a perfect storm of sonic rebellion. Tdubb has been sighted in the depths of Flint, working on a new lyrical masterpiece that promises to shake the very foundations of the scene. The movement is growing, and we are not slowing down.
+                    </p>
+                    <p>
+                        The recent vote on our website shows that the power of Light is strong, but the shadows of Dark are never far behind. As a community, we must embrace this duality to fuel our creativity and push our art to new extremes.
+                    </p>
+                </div>
+                <div class="mt-8">
+                    <img src="https://placehold.co/600x400/8B0000/FFFFFF?text=LATEST+POST" alt="Latest news post image" class="w-full">
+                </div>
+                <div class="text-center mt-6">
+                    <a href="https://www.instagram.com/p/DNI6pfYtP7S/?igsh=dTRjbmVuZTB2bWFr" target="_blank" class="news-button">VIEW ON INSTAGRAM</a>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button class="emo-button" onclick="showPage('main-page')">Back</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="mt-8 text-center text-xs text-accent-white">
+            <p>
+                All rights reserved to your black heart &copy; 2025 Gifted youngsters<br>
+                For mutant communication, email <a href="mailto:info@giftedyoungsters.net" class="underline text-main-red">info@giftedyoungsters.net</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for music player and page switching -->
+    <script>
+        // Function to show a specific page and hide all others
+        function showPage(pageId) {
+            const pages = ['main-page', 'cyclodama-page', 'tdubb-page', 'forum-page', 'vote-page', 'news-page'];
+            pages.forEach(id => {
+                const page = document.getElementById(id);
+                if (page) {
+                    page.classList.add('hidden');
+                }
+            });
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+            }
+
+            // Special logic for the forum page
+            if (pageId === 'forum-page') {
+                generateForumPosts();
+            }
+
+            // Special logic for the vote page
+            if (pageId === 'vote-page') {
+                updateVoteDisplay();
+            }
+        }
+
+        // --- Forum Post Data & Logic ---
+        const forumPosts = [
+            { author: "MUTANT_X_1337", text: "OMG! The new sound is amazing! The Malice Mizer vibe is so good, it's like a beautiful, dark dream. Can't wait for more!" },
+            { author: "PHANTOM_FAN", text: "Tdubb's page is so cool, the Vaporwave style fits his vibe perfectly. Been listening since he was 16, so proud of him!" },
+            { author: "PARTY_ARCHITECT", text: "Cyclodama's new persona is fire. The Persona 5 UI is a genius touch. Totally ready for a new party anthem!" },
+            { author: "NEW_REBEL", text: "Just found this site! The music is an anthem for all of us. You guys are pushing the boundaries!" },
+            { author: "ETERNAL_NIGHT", text: "The vibe here is just what I've been looking for. A beautiful tragedy, indeed. Keep creating!" },
+            { author: "GHOST_IN_THE_CODE", text: "Love the new designs. The vaporwave and P5 themes are perfect for each artist. Can't wait to see what's next." },
+            { author: "BROKEN_ANGEL", text: "Feeling the raw emotion in the music. It’s what we all needed." },
+        ];
+
+        function generateForumPosts() {
+            const container = document.getElementById('forum-posts-container');
+            container.innerHTML = ''; // Clear previous posts
+            const shuffled = forumPosts.sort(() => 0.5 - Math.random());
+            const numPosts = Math.floor(Math.random() * (forumPosts.length - 2)) + 3; // 3 to 7 posts
+            
+            for (let i = 0; i < numPosts; i++) {
+                const post = shuffled[i];
+                const postDiv = document.createElement('div');
+                postDiv.className = 'forum-post';
+                postDiv.innerHTML = `<div class="post-author">${post.author}</div><p class="text-sm">${post.text}</p>`;
+                container.appendChild(postDiv);
+            }
+        }
+
+        // --- Interactive Vote Page Logic ---
+        function initVotes() {
+            if (!localStorage.getItem('lightVotes')) {
+                // Initialize with a bias towards light, as requested
+                localStorage.setItem('lightVotes', '78');
+                localStorage.setItem('darkVotes', '22');
+            }
+        }
+
+        function updateVoteDisplay() {
+            const lightVotes = parseInt(localStorage.getItem('lightVotes')) || 0;
+            const darkVotes = parseInt(localStorage.getItem('darkVotes')) || 0;
+            const totalVotes = lightVotes + darkVotes;
+
+            const lightPercentage = totalVotes > 0 ? ((lightVotes / totalVotes) * 100).toFixed(0) : 0;
+            const darkPercentage = totalVotes > 0 ? ((darkVotes / totalVotes) * 100).toFixed(0) : 0;
+            
+            document.getElementById('light-result').textContent = `Light: ${lightPercentage}%`;
+            document.getElementById('dark-result').textContent = `Dark: ${darkPercentage}%`;
+
+            // Check if the user has already voted
+            if (localStorage.getItem('hasVoted')) {
+                document.getElementById('light-btn').disabled = true;
+                document.getElementById('dark-btn').disabled = true;
+                document.getElementById('light-btn').style.opacity = '0.5';
+                document.getElementById('dark-btn').style.opacity = '0.5';
+                document.getElementById('light-btn').style.cursor = 'not-allowed';
+                document.getElementById('dark-btn').style.cursor = 'not-allowed';
+            } else {
+                document.getElementById('light-btn').disabled = false;
+                document.getElementById('dark-btn').disabled = false;
+                document.getElementById('light-btn').style.opacity = '1';
+                document.getElementById('dark-btn').style.opacity = '1';
+                document.getElementById('light-btn').style.cursor = 'pointer';
+                document.getElementById('dark-btn').style.cursor = 'pointer';
+            }
+        }
+
+        function handleVote(vote) {
+            if (localStorage.getItem('hasVoted')) {
+                return;
+            }
+
+            let lightVotes = parseInt(localStorage.getItem('lightVotes'));
+            let darkVotes = parseInt(localStorage.getItem('darkVotes'));
+
+            if (vote === 'light') {
+                lightVotes++;
+            } else {
+                darkVotes++;
+            }
+
+            localStorage.setItem('lightVotes', lightVotes.toString());
+            localStorage.setItem('darkVotes', darkVotes.toString());
+            localStorage.setItem('hasVoted', 'true'); // Mark user as voted
+
+            updateVoteDisplay();
+        }
+
+        // --- Page Load Logic ---
+        window.onload = function() {
+            // Tone.js setup for the music player
+            const playButton = document.getElementById('play-music-btn');
+            let isPlaying = false;
+            let initialized = false;
+
+            const bassSynth = new Tone.MonoSynth({
+                oscillator: { type: 'square' },
+                envelope: { attack: 0.05, decay: 0.2, sustain: 0.5, release: 0.8 },
+                filter: { Q: 6, frequency: 500 }
+            }).toDestination();
+
+            const kickSynth = new Tone.MembraneSynth({
+                octaves: 5,
+                pitchDecay: 0.1
+            }).toDestination();
+
+            const snareSynth = new Tone.NoiseSynth({
+                noise: { type: 'white' },
+                envelope: { attack: 0.005, decay: 0.1, sustain: 0, release: 0.1 }
+            }).toDestination();
+
+            const bassSeq = new Tone.Sequence((time, note) => {
+                bassSynth.triggerAttackRelease(note, "8n", time);
+            }, ["C2", ["G2", "G2"], "A2", "F2"]).start(0);
+            
+            const drumSeq = new Tone.Sequence((time, event) => {
+                if (event === "kick") {
+                    kickSynth.triggerAttack(time);
+                } else if (event === "snare") {
+                    snareSynth.triggerAttack(time);
+                }
+            }, ["kick", ["snare", null, "kick", null], ["kick", "snare"], "snare"]).start(0);
+
+            bassSeq.loop = true;
+            bassSeq.loopEnd = '1m';
+            drumSeq.loop = true;
+            drumSeq.loopEnd = '1m';
+            Tone.Transport.bpm.value = 120;
+
+            playButton.addEventListener('click', () => {
+                if (!initialized) {
+                    Tone.start();
+                    Tone.Transport.start();
+                    playButton.textContent = "Disable Sonic Powers";
+                    initialized = true;
+                    isPlaying = true;
+                } else {
+                    if (isPlaying) {
+                        Tone.Transport.pause();
+                        playButton.textContent = "Activate Sonic Powers";
+                    } else {
+                        Tone.Transport.start();
+                        playButton.textContent = "Disable Sonic Powers";
+                    }
+                    isPlaying = !isPlaying;
+                }
+            });
+            
+            // Initializing voting logic and attaching event listeners
+            initVotes();
+            document.getElementById('light-btn').addEventListener('click', () => handleVote('light'));
+            document.getElementById('dark-btn').addEventListener('click', () => handleVote('dark'));
+        };
+    </script>
+</body>
+</html>
+
